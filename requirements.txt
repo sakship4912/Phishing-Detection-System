@@ -2,8 +2,9 @@ fastapi
 uvicorn
 pydantic
 numpy
-scikit-learn
+scikit-learn==1.8.0  # the version model.pkl was saved with
 python-whois
 tldextract
 requests
 shap
+joblib

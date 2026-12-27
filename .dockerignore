@@ -1,0 +1,6 @@
+*
+!backend
+!frontend/web
+!model/model.pkl
+!requirements.txt
+**/__pycache__

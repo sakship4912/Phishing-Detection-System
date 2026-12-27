@@ -1,4 +1,5 @@
-const API_BASE_URL = 'http://127.0.0.1:8000';
+// Opened as a file or from the local dashboard on port 8080, use the local API. Otherwise use the site's own address.
+const API_BASE_URL = (location.protocol === 'file:' || location.port === '8080') ? 'http://127.0.0.1:8000' : '';
 
 // DOM Elements
 const form = document.getElementById('analyze-form');

@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import numpy as np
+from pathlib import Path
 import traceback
 import re
 from urllib.parse import urlparse
@@ -68,9 +70,9 @@ def is_valid_url(url: str):
 # -------------------------------
 # HEALTH CHECK
 # -------------------------------
-@app.get("/")
+@app.get("/health")
 def health():
-    return {"status": "API is running"}
+    return {"status": "API is running", "model_loaded": model is not None}
 
 
 # -------------------------------
@@ -205,3 +207,10 @@ def get_intel(request: URLRequest):
     except Exception as e:
         traceback.print_exc()
         return {"error": str(e)}
+
+
+# -------------------------------
+# WEB PAGE (keep this last, so the API routes above match first)
+# -------------------------------
+WEB_DIR = Path(__file__).resolve().parent.parent / "frontend" / "web"
+app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
